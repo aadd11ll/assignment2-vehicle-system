@@ -1,0 +1,26 @@
+Car engine started
+Brand: Toyota
+Year: 2004
+Doors: 4
+Fuel Type: petrol
+Car engine stopped
+Name: Adil
+License Number: DL001
+
+Motorcycle engine started
+Brand: Yamaha
+Year: 2010
+Has Sidecar: true
+Motorcycle engine stopped
+Name: Aslan
+License Number: AB002
+
+Truck engine started
+Brand: Volvo
+Year: 2022
+Capacity: 2000.0
+Number of Axles: 4
+Truck engine stopped
+Name: Adil
+License Number: DL001
+
