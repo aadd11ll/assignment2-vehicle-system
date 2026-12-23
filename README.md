@@ -1,34 +1,41 @@
-# Vehicle Management System — Assignment 2
+# Vehicle Management System
 
-A Java console application demonstrating object-oriented programming with vehicles and drivers. It creates a car, a motorcycle and a truck, assigns drivers, and processes the vehicles through a common array.
+Assignment 2 — Object-Oriented Programming in Java.
 
-## Class hierarchy
+## About the project
+
+This program creates three types of vehicles: a car, a motorcycle and a truck. Each vehicle has its own information and can have a driver. The program starts each engine, shows the vehicle information, stops the engine and displays the driver information.
+
+## Classes
+
+| Class | What it does |
+| --- | --- |
+| `Vehicle` | Stores the brand, year and driver. |
+| `Car` | Adds the number of doors and fuel type. |
+| `Motorcycle` | Stores whether the motorcycle has a sidecar. |
+| `Truck` | Stores the capacity and number of axles. |
+| `Driver` | Stores the driver's name and license number. |
+| `Main` | Creates the objects and runs the program. |
+
+## OOP concepts
+
+- **Inheritance:** Car, Motorcycle and Truck extend Vehicle. They use its common fields and methods.
+- **Abstraction:** Vehicle is an abstract class. It defines the engine methods that each subclass must implement.
+- **Overriding:** each vehicle has its own version of the engine methods and `displayInfo()`.
+- **Polymorphism:** different types of vehicles are stored in one `Vehicle[]` array and processed in a loop.
+- **Encapsulation:** private fields protect data, protected fields can be used by subclasses, and public methods provide access to objects. The `getDriver()` method has no access modifier, so it can be used within the same package.
+- **Aggregation:** the car and truck share the same driver.
+- **Composition:** the motorcycle creates its own driver record. This shows the idea of ownership, although the code does not prevent that record from being shared later.
+
+## Class diagram
 
 ![UML class diagram](docs/uml-diagram.png)
 
-| Class | Responsibility |
-| --- | --- |
-| `Vehicle` | Abstract superclass with shared brand, year, driver and engine operations. |
-| `Car` | Adds doors and fuel type. |
-| `Motorcycle` | Adds a sidecar flag. |
-| `Truck` | Adds capacity and number of axles. |
-| `Driver` | Stores the driver's name and license number. |
-| `Main` | Creates and associates objects, then processes a polymorphic array. |
+## How to run
 
-### OOP concepts
+Open a terminal in the project folder. Make sure Java JDK is installed.
 
-- **Inheritance:** all three vehicle types extend `Vehicle`. The constructor of each subclass calls `super(brand, year)`, so common fields are initialized in one place.
-- **Abstraction:** `Vehicle` declares abstract `startEngine()` and `stopEngine()` methods, leaving the specific behavior to subclasses. Its concrete `displayInfo()` provides shared output.
-- **Overriding:** subclasses implement their own engine messages and extend `displayInfo()` using `super.displayInfo()`.
-- **Polymorphism:** `Vehicle[]` holds different vehicle types. The actual object's overridden method executes at runtime.
-- **Encapsulation:** subclass and driver fields are private. The common brand and year are protected, and the driver reference is private. Methods that need external access are public; `getDriver()` uses default (package-private) access within the shared package.
-- **Association:** vehicles hold a reference to a driver. An existing driver is shared by the car and truck (aggregation). The motorcycle creates a driver record internally (a simple composition example by ownership convention). The getter exposes the reference, so exclusive ownership is not enforced by Java's type system.
-
-## Compile and run
-
-Requires a JDK. From the repository root:
-
-```sh
+```bash
 cd src
 javac *.java
 java Main
@@ -38,26 +45,32 @@ java Main
 
 ![Program output](docs/screenshots/program-output.png)
 
-The full [console transcript](docs/program-output.txt) is also available.
+[Console output as text](docs/program-output.txt)
 
 ## Testing
 
-From the repository root:
+From the project folder:
 
-```sh
+```bash
 mkdir -p out
-javac -Xlint:all -d out src/*.java tests/*.java
+javac -d out src/*.java tests/*.java
 java -cp out VehicleSystemTest
 ```
 
-The tests cover subclass-specific fields, constructor chaining, overridden engine methods, polymorphic arrays, driver sharing, driver creation and null assignments. See [test results](docs/test-results.txt).
+All 17 automated checks passed. A separate test also confirmed that the program handles a vehicle without a driver.
 
-## Git workflow
+[Test results](docs/test-results.txt)
 
-The project is organized into four feature branches: `feature/vehicle`, `feature/driver`, `feature/main`, and `feature/docs`. The `main` branch contains the integrated release.
+## Git branches
+
+- `main` — finished project
+- `feature/vehicle` — vehicle classes
+- `feature/driver` — driver and vehicle connections
+- `feature/main` — main program and tests
+- `feature/docs` — documentation
 
 ## Reflection
 
-Inheritance simplifies this system because brand, year and common methods are defined only once in Vehicle. Each subclass adds its own data and overrides the engine methods. Calling the same method on different Vehicle objects shows how polymorphism allows the main program to process all vehicle types using one loop.
+Inheritance makes the code easier to write because the brand and year only need to be declared once in Vehicle. Overriding lets each vehicle show its own information and engine messages. Using a Vehicle array also makes it possible to process all three types in one loop.
 
-Protected and package-private access have different purposes: protected members can be accessed by subclasses and classes in the same package, while a package-private method is accessible inside its package. Keeping the driver field private and accessing it through methods helps keep responsibilities separate. Checking for null also matters because a vehicle might not have a driver assigned.
+Protected and default access can be confusing at first. Protected fields can be used in subclasses, while methods with no access modifier are available in the same package. Private fields and methods help control how data is accessed. The null check prevents errors when a vehicle has no driver.
