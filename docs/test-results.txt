@@ -1,0 +1,19 @@
+PASS: Car constructor chains to Vehicle
+PASS: Car-specific fields
+PASS: Motorcycle-specific field
+PASS: Truck-specific fields
+PASS: Car startEngine override
+PASS: Car stopEngine override
+PASS: Motorcycle startEngine override
+PASS: Motorcycle stopEngine override
+PASS: Truck startEngine override
+PASS: Truck stopEngine override
+PASS: Unassigned vehicle has no driver
+PASS: Two vehicles share a single Driver instance
+PASS: Motorcycle creates a separate Driver instance
+PASS: Driver information
+PASS: Removing one association preserves the other
+PASS: Main processes all vehicle types
+PASS: Main displays shared and separate drivers
+All 17 checks passed.
+PASS: Main handles a vehicle without a driver
